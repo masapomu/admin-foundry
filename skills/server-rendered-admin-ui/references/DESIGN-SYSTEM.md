@@ -36,16 +36,16 @@ CSS / JS / fontsを `assets/vendor` へ同梱。CDN、外部画像、analytics�
 ## 6. Theme system
 Themeは **Neutral Palette / Shell / Accent / Semantic Colors / Chart Palette** に分ける。標準の`html[data-ui-theme="graphite-blue"]`はGraphite shell + light content + blue accent。GrayはNeutral Paletteであり、theme名ではない。Shellは`--ui-surface-shell`等、actionは`--ui-primary`、状態は`--ui-success|warning|danger|info`、chartは`--ui-chart-series-*`で独立させる。`--ui-surface-app/panel/subtle/elevated/shell/hover/selected`は配置と役割を表し、presetは必要なrole tokenだけ上書きする。
 
-比較用のSapphire Blue (`sapphire-blue`) は深い青のshell #213750、冷色app面 #eaf1f8、action #176aa9を組み合わせる。Garnet Red (`garnet-red`) は深い赤系shell #352a31、温かいapp面 #f5eef1、action #8f3b60を組み合わせる。どちらもpanel/elevatedは白のまま、hover/selected面、文字、境界線、フォーカス、chart grid/tooltipをそれぞれのtoneで揃える。Success/Warning/Danger/Infoとchart系列色は共通で、赤系actionは破壊的操作のdangerと役割を分ける。従来のSoft blue/Muted red presetは廃止。Darkは既存の比較用presetとして`data-bs-theme="dark"`も併用する。Reference SiteのURLパラメーターはdemo専用で、実アプリではhostが初期HTMLに属性を描画する。
+比較用のSapphire Blue (`sapphire-blue`) は深い青のshell #213750、冷色app面 #eaf1f8、action #176aa9を組み合わせる。Garnet Red (`garnet-red`) は深い赤系shell #352a31、温かいapp面 #f5eef1、action #8f3b60を組み合わせる。どちらもpanel/elevatedは白のまま、hover/selected面、文字、境界線、フォーカス、chart grid/tooltipをそれぞれのtoneで揃える。Success/Warning/Danger/Infoとchart系列色は共通で、赤系actionは破壊的操作のdangerと役割を分ける。従来のSoft blue/Muted red presetは廃止。Midnight Slateは既存の比較用presetとして`data-bs-theme="dark"`も併用する。Reference SiteのURLパラメーターはdemo専用で、実アプリではhostが初期HTMLに属性を描画する。
 
 Aqua Ivory (`aqua-ivory`) はlight shellの比較用preset。参考画像の淡い水色 #eaf6f8、温かいアイボリー #f8f3e5、下部の冷たいneutral #f1f3f8をsidebarの一つの控えめなgradientへまとめ、headerはほぼ白、appは#fbfcfd、panelは白にする。文字は暗いneutral、選択sidebarは淡いmintと細い青のindicator、action/focusは#176d9e。Gradientはsidebarのsurface遷移だけに限定し、装飾やanimationへ拡張しない。Semantic statusとchart系列は独立させる。
 
-Graphite Blue、Sapphire Blue、Garnet Red、Darkもsidebarの背景だけにごく薄い縦gradientを使う。上部をそれぞれ冷たいgraphite・青・plum・青みのcharcoalとし、下部へ向けてわずかに暖色寄りへ移す。中央は従来のshell基準色を保ち、headerは単色のままにする。
+Graphite Blue、Sapphire Blue、Garnet Red、Midnight Slateもsidebarの背景だけにごく薄い縦gradientを使う。上部をそれぞれ冷たいgraphite・青・plum・青みのcharcoalとし、下部へ向けてわずかに暖色寄りへ移す。中央は従来のshell基準色を保ち、headerは単色のままにする。
 
 Contrast hierarchyは **Level 0 app背景 → Level 1 白いcontent panel → Level 2 graphite shell/selected navigation → Level 3 action/focus blue → Level 4 semantic state**。各levelを境界線だけで区別しない。Accentはprimary action、link、focus、選択行、進捗とchartの主系列に用い、すべての見出し・icon・cardには広げない。Shell textは#f3f6fa、mutedは#b9c3ce。active itemは少し明るいGraphite面、白い文字、細い青のindicatorで示す。
 
 ## 7. Semantic colors
-success / warning / danger / infoの意味と用途はテーマから独立。primary=主要操作で、Garnet Redではガーネット色のactionを使う。success=正常/成功、warning=注意、danger=失敗/破壊的操作、info=補足。Darkでは各意味色と背景を暗色用に切り替える。状態ラベルを必ず併記し、製品固有の状態語はホストが定義する。
+success / warning / danger / infoの意味と用途はテーマから独立。primary=主要操作で、Garnet Redではガーネット色のactionを使う。success=正常/成功、warning=注意、danger=失敗/破壊的操作、info=補足。Midnight Slateでは各意味色と背景を暗色用に切り替える。状態ラベルを必ず併記し、製品固有の状態語はホストが定義する。
 
 ## 8. Typography
 system-ui / -apple-system / Segoe UI / Noto Sans / sans-serif。Web fontなし。通常16px、表15px、補助14px、表見出し13px。見出しは26/18/16px。IDと時刻はローカルmonospace 14px。大見出しや過度な太字を避ける。
@@ -84,7 +84,7 @@ input/textarea/select/checkbox/radio/switchはnative HTML + Bootstrap。label必
 date / time / datetime-local + form-control。pickerの表示はブラウザー/OSに従う。datetime-localにtimezoneは含まれない。UTC等の解釈をラベルとホスト契約で指定する。
 
 ## 20. Buttons
-Primaryは標準で明確な青、secondaryは白いsurface、link/ghostは低い視覚重量、dangerは意味色の赤。Sapphire BlueとGarnet Redはshell・content surface・actionを一体で変える。Darkのdangerボタンは明るい状態文字色と分け、白文字が読める濃い赤を使う。標準38px、radius6px。アイコンだけの操作にはaria-label。disabled理由は近くの文章で説明する。
+Primaryは標準で明確な青、secondaryは白いsurface、link/ghostは低い視覚重量、dangerは意味色の赤。Sapphire BlueとGarnet Redはshell・content surface・actionを一体で変える。Midnight Slateのdangerボタンは明るい状態文字色と分け、白文字が読める濃い赤を使う。標準38px、radius6px。アイコンだけの操作にはaria-label。disabled理由は近くの文章で説明する。
 
 ## 21. Bootstrap Icons
 ローカルfont、16pxを基準。Refresh=arrow-clockwise / Search=search / Users=people / Settings=gearまたは設定ページのsliders2 / Delete=trash3 / Edit=pencil / Copy=copy / Information=info-circle / Warning=exclamation-triangle。装飾はaria-hidden。
@@ -128,8 +128,8 @@ Semantic landmarks、skip link、keyboard focus、label、caption、aria-describ
 ## 34. Motion
 Bootstrapの控えめなtransitionのみ。prefers-reduced-motionではanimation/transitionを止める。動きのないspinnerにも処理中という文字が残る。
 
-## 35. Dark theme
-比較用のDarkは`data-ui-theme="dark"`と`data-bs-theme="dark"`を組み合わせる。surface/text/border/brand/action/semanticを暗色用tokenへ切り替え、フォーム・ダイアログなどBootstrap部品も暗色で描画する。静的デモはページ描画前にURLの`theme=dark`を適用する。標準はGraphite Blueで、OS設定による自動切り替えは行わない。Darkの完成は今回の対象外。
+## 35. Midnight Slate theme
+比較用のMidnight Slateは`data-ui-theme="midnight-slate"`と`data-bs-theme="dark"`を組み合わせる。surface/text/border/brand/action/semanticを暗色用tokenへ切り替え、フォーム・ダイアログなどBootstrap部品も暗色で描画する。静的デモはページ描画前にURLの`theme=midnight-slate`を適用する。旧IDの`theme=dark`は採用しない。標準はGraphite Blueで、OS設定による自動切り替えは行わない。
 
 ## 36. Visual anti-patterns
 
@@ -139,6 +139,6 @@ Chartの規約は次節と[CHARTS.md](CHARTS.md)も参照。
 ## 37. Visualization
 Chart.js 4.5.1はCore dependencyではなく**Optional Visualization Dependency**。Trend / Comparison / Compositionが数値や表より理解しやすくなる場合だけ使用。Line / Bar / Doughnut / Mini trendを標準とし、その他の種類は標準化しない。
 
-`charts.css`の`--ui-chart-grid/axis/label`、`--ui-chart-tooltip-bg/text`、`--ui-chart-series-1`〜`5`、surface、高さtokensを使用。Standard280px、Compact200px、Mini56px。系列はBlue #2866a5、Teal #287a78、Violet #74619b、Orange #a4632c、Rose #a04f68。brand/semantic色から分離し、Dark用にも切り替える。危険操作の赤を無意味な系列色として使わない。
+`charts.css`の`--ui-chart-grid/axis/label`、`--ui-chart-tooltip-bg/text`、`--ui-chart-series-1`〜`5`、surface、高さtokensを使用。Standard280px、Compact200px、Mini56px。系列はBlue #2866a5、Teal #287a78、Violet #74619b、Orange #a4632c、Rose #a04f68。brand/semantic色から分離し、Midnight Slate用にも切り替える。危険操作の赤を無意味な系列色として使わない。
 
 Serverが安全にJSONと翻訳文をHTMLへ埋め込み、Vanilla JSが描画する。初回SSRとManual Refreshが標準。Chart objectの更新は`update('none')`で行い、失敗はpanel内に限定する。HTML title/summary/legend/tableを提供し、重要情報をcanvasやtooltipだけに閉じ込めない。サイズ、i18n、timezone、format、状態、motionの詳細は[CHARTS.md](CHARTS.md)。

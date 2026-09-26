@@ -9,7 +9,7 @@
 [data-ui-theme="sapphire-blue"] { --ui-chart-grid:#d9e3ee; --ui-chart-tooltip-bg:#213750; }
 [data-ui-theme="garnet-red"] { --ui-chart-grid:#eadfe4; --ui-chart-tooltip-bg:#352a31; }
 [data-ui-theme="aqua-ivory"] { --ui-chart-grid:#dce6ea; --ui-chart-tooltip-bg:#243946; --ui-chart-series-1:#1b78ad; }
-[data-ui-theme="dark"] {
+[data-ui-theme="midnight-slate"] {
   --ui-chart-grid:#37424e;
   --ui-chart-tooltip-bg:#edf2f7; --ui-chart-tooltip-text:#20262e;
   --ui-chart-series-1:#93bce8; --ui-chart-series-2:#d4b67f; --ui-chart-series-3:#b7a4df; --ui-chart-series-4:#86c4bc; --ui-chart-series-5:#b2c18c;

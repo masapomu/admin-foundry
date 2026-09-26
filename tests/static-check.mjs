@@ -43,8 +43,8 @@ for(const name of files){
   assert.match(html,/<a href="\?theme=sapphire-blue" data-demo-theme="sapphire-blue">Sapphire Blue<\/a>/,`Sapphire Blue preview: ${name}`);
   assert.match(html,/<a href="\?theme=garnet-red" data-demo-theme="garnet-red">Garnet Red<\/a>/,`Garnet Red preview: ${name}`);
   assert.match(html,/<a href="\?theme=aqua-ivory" data-demo-theme="aqua-ivory">Aqua Ivory<\/a>/,`Aqua Ivory preview: ${name}`);
-  assert.match(html,/<a href="\?theme=dark" data-demo-theme="dark">Dark<\/a>/,`Dark theme preview: ${name}`);
-  assert.doesNotMatch(html,/Soft blue|Muted red|\?theme=(?:blue|red)"/,`Retired preview: ${name}`);
+  assert.match(html,/<a href="\?theme=midnight-slate" data-demo-theme="midnight-slate">Midnight Slate<\/a>/,`Midnight Slate theme preview: ${name}`);
+  assert.doesNotMatch(html,/Soft blue|Muted red|\?theme=(?:blue|red|dark)"|data-demo-theme="dark"/,`Retired preview: ${name}`);
   assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`h1 count: ${name}`);
   assert.equal((html.match(/id="ui-dialog"/g)||[]).length,name.startsWith('login')?0:1,`Shared dialog: ${name}`);
   if(name.startsWith('login')) {

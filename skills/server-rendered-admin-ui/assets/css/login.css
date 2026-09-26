@@ -23,7 +23,7 @@
 .ui-auth-themes a[data-demo-theme="sapphire-blue"]::before { background:var(--ui-preview-sapphire-blue); }
 .ui-auth-themes a[data-demo-theme="garnet-red"]::before { background:var(--ui-preview-garnet-red); }
 .ui-auth-themes a[data-demo-theme="aqua-ivory"]::before { background:var(--ui-preview-aqua-ivory); border:1px solid var(--ui-border-strong); }
-.ui-auth-themes a[data-demo-theme="dark"]::before { background:var(--ui-preview-dark); border:1px solid var(--ui-border-strong); }
+.ui-auth-themes a[data-demo-theme="midnight-slate"]::before { background:var(--ui-preview-midnight-slate); border:1px solid var(--ui-border-strong); }
 .ui-auth-language { white-space:nowrap; font-size:14px; font-weight:600; }
 .ui-auth-main { flex:1; display:grid; place-items:center; padding:32px 24px 96px; }
 .ui-auth-form-wrap { width:min(100%,420px); }

@@ -68,7 +68,7 @@ assert(readFileSync(`${assetRoot}/vendor/chartjs/chart.umd.min.js.map`,'utf8').i
 const chartCss=readFileSync(`${assetRoot}/css/charts.css`,'utf8');
 const luminance=hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
 const ratio=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
-for(const [block,surface] of [[chartCss.match(/:root\s*\{([^}]+)\}/)[1],'#ffffff'],[chartCss.match(/\[data-ui-theme="dark"\]\s*\{([^}]+)\}/)[1],'#20262e']]) {
+for(const [block,surface] of [[chartCss.match(/:root\s*\{([^}]+)\}/)[1],'#ffffff'],[chartCss.match(/\[data-ui-theme="midnight-slate"\]\s*\{([^}]+)\}/)[1],'#20262e']]) {
  for(const match of block.matchAll(/--ui-chart-series-\d:(#[a-f0-9]{6})/g))assert(ratio(match[1],surface)>=3,'Chart line contrast');
  const bg=block.match(/--ui-chart-tooltip-bg:(#[a-f0-9]{6})/)[1],fg=block.match(/--ui-chart-tooltip-text:(#[a-f0-9]{6})/)[1];
  assert(ratio(bg,fg)>=4.5,'Tooltip text contrast');
