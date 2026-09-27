@@ -146,6 +146,33 @@
   }
   all('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el));
   all('[data-bs-toggle="popover"]').forEach(el => new bootstrap.Popover(el));
+  all('[data-ui-auto-refresh]').forEach(toggle => {
+    const seconds = Number(toggle.dataset.uiAutoRefresh);
+    if (!Number.isFinite(seconds) || seconds <= 0) return;
+    const key = `adminfoundry:auto-refresh:${location.pathname}`;
+    try {
+      const saved = sessionStorage.getItem(key);
+      if (saved !== null) toggle.checked = saved === 'on';
+    } catch { /* The default checked state still works without storage. */ }
+    let timer;
+    function schedule() {
+      clearTimeout(timer);
+      if (!toggle.checked || document.hidden) return;
+      timer = setTimeout(() => {
+        if (document.hidden || document.activeElement?.closest('form')) {
+          schedule();
+          return;
+        }
+        location.reload();
+      }, seconds * 1000);
+    }
+    toggle.addEventListener('change', () => {
+      try { sessionStorage.setItem(key, toggle.checked ? 'on' : 'off'); } catch { /* Optional preference. */ }
+      schedule();
+    });
+    document.addEventListener('visibilitychange', schedule);
+    schedule();
+  });
   all('.ui-table-wrap [data-bs-toggle="dropdown"]').forEach(el => new bootstrap.Dropdown(el, {
     popperConfig: config => ({ ...config, strategy:'fixed' })
   }));

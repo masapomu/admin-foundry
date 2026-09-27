@@ -21,6 +21,7 @@ Bootstrapのclass/APIを維持し、`admin-ui.css` で視覚を統一する。�
 |---|---|---|
 | Table | 複数の同種レコードを列で比較 | 単一オブジェクトの説明にはdl。装飾目的のtableを使わない |
 | Search/filter toolbar | GETによる検索条件の指定 | 保存操作をGETにしない。placeholderをlabelにしない |
+| Table auto refresh | 運用ログなど、表示中の一覧を定期的に再取得したい場合 | 編集中の画面や選択行を保持する必要がある一覧では慎重に使う |
 | Modal | 短い確認・追加・編集など現在文脈内の作業 | 長い文書、大規模フォーム、複数modalの積み重ね |
 | Message modal | 明示的な確認が必要な短い情報 | 軽い完了通知にはtoast、残すエラーにはalert |
 | Confirm modal | ユーザーに意思確認してからPOST | 認可やサーバー検証の代わりにしない |
@@ -47,6 +48,7 @@ Bootstrapのclass/APIを維持し、`admin-ui.css` で視覚を統一する。�
 - `.ui-account-menu`: ヘッダー右上のnative `details`。個人設定への通常リンクとログアウトのプレビューを含む。実アプリのログアウトはホストがPOSTで処理する。
 - `.ui-toolbar`: `form method=get`、label付きinput/select、submitとreset link。
 - `.ui-table-wrap`: named region + tabindex、table/caption/th[scope=col]。
+- `data-ui-auto-refresh="60"`: 表示中のページを60秒ごとに通常のGETで再読み込みするスイッチ。初期状態はHTMLの`checked`で決め、切替状態は同じタブ内で保持する。スイッチ自体に翻訳済みのBootstrap tooltipを付け、hoverとkeyboard focusの両方で説明を示す。画面が非表示の間、およびフォーム操作中は再読み込みを延期する。検索・ソート条件はURLに保持し、サーバー側で最新データを描画する。JSなしではスイッチを隠し、手動Refreshリンクを残す。
 - 並べ替え可能な列は `<th data-sort-column>` 内に通常のGETリンク `.ui-sort-link` を置く。選択列には `aria-sort`、方向アイコン、accent underlineを付ける。実データはサーバーで全件ソート後にページ分割する。
 - `.ui-status-*`: 意味色とlabel。製品のstate vocabularyはホスト定義。
 - `#ui-dialog`: ページlayoutに一つ。`data-ui-message` / submitterの`data-ui-confirm`、`data-confirm-*`が入力。

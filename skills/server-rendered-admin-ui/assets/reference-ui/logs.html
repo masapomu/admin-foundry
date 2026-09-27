@@ -112,7 +112,14 @@
           </details>
         </form>
         <div class="ui-section-head">
-          <span class="ui-note"><strong data-result-count>20</strong> events · Sep 25, 2026 · UTC</span><span class="ui-status ui-status-neutral">Snapshot</span>
+          <span class="ui-note"><strong data-result-count>20</strong> events · Sep 25, 2026 · UTC</span>
+          <div class="ui-table-controls">
+            <span class="ui-status ui-status-neutral">Snapshot</span>
+            <div class="form-check form-switch ui-auto-refresh ui-enhanced-only">
+              <input class="form-check-input" type="checkbox" role="switch" id="logs-auto-refresh" checked data-ui-auto-refresh="60" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Reload this page every 60 seconds while it is visible. Current filters stay in the URL. Pause automatic reloads by turning this off.">
+              <label class="form-check-label" for="logs-auto-refresh">Auto refresh · 60 s</label>
+            </div>
+          </div>
         </div>
         <div class="ui-table-wrap" tabindex="0" role="region" aria-label="Operational event log">
           <table class="table" >

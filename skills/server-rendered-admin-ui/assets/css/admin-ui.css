@@ -165,6 +165,10 @@ code { color:var(--ui-text-secondary); }
 .ui-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--ui-space-6); }
 .ui-section { margin-bottom:var(--ui-space-6); }
 .ui-section-head { display:flex; justify-content:space-between; align-items:center; gap:var(--ui-space-3); flex-wrap:wrap; margin-bottom:var(--ui-space-3); }
+.ui-table-controls { display:flex; align-items:center; flex-wrap:wrap; gap:var(--ui-space-3); }
+.ui-auto-refresh { align-items:center; gap:var(--ui-space-2); margin:0; min-height:32px; padding:0; }
+.ui-auto-refresh .form-check-input { float:none; flex:none; margin:0; cursor:pointer; }
+.ui-auto-refresh .form-check-label { color:var(--ui-text-secondary); font-size:14px; cursor:pointer; }
 .ui-section-head h2 { margin:0; }
 .ui-status { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:550; padding:3px 7px; border-radius:var(--ui-radius-sm); color:var(--ui-text-secondary); background:var(--ui-neutral-subtle); white-space:nowrap; }
 .ui-status::before { content:""; width:5px; height:5px; border-radius:50%; background:currentColor; flex-shrink:0; }
