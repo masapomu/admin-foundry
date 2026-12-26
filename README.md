@@ -48,6 +48,19 @@ The showcase opens the canonical reference UI as a static demo. Actions are simu
 - Fully offline-capable with locally bundled assets and no CDN requirement.
 - i18n is mandatory, with English fallback and translated text in HTML rather than hard-coded shared JavaScript.
 - Accessible, desktop-first pages that remain usable at narrow widths and without JavaScript.
+- Make the next change easy to trace. Group each action with its label, submit value and behavior. Keep styles and scripts organized by purpose.
+- Measure the HTML sent to the browser separately from source readability. Compare matching pages, locales and row counts.
+
+## Maintainability review
+
+The [bundled checker](skills/server-rendered-admin-ui/scripts/review.py) reads local UTF-8 files and reports line numbers, repeated code candidates, wrapper chains, inline attributes, raw bytes and an estimate for gzip compression. It uses the Python 3.10+ standard library. The UI needs no Python, build step or separate skill installation.
+
+```sh
+python -X utf8 skills/server-rendered-admin-ui/scripts/review.py skills/server-rendered-admin-ui/assets site
+python -X utf8 skills/server-rendered-admin-ui/scripts/review.py --rendered --before old/users.html new/users.html
+```
+
+The second command compares two saved HTML responses. On Windows, [review.ps1](skills/server-rendered-admin-ui/scripts/review.ps1) accepts the same arguments. Investigate findings in context. Only an explicit size budget can make a completed review fail. See [review guidance](skills/server-rendered-admin-ui/references/MAINTAINABILITY.md) for scope, exit codes and browser verification.
 
 ## Reference UI
 
@@ -94,7 +107,7 @@ Preserve the existing GET/POST architecture and use the bundled Users reference 
 
 ```text
 Review this admin UI against the AdminFoundry design system and canonical reference implementation.
-Focus on visual consistency, i18n, accessibility, offline dependencies, and server-rendered architecture.
+Trace the changes needed to add a table column. Review readability, HTML size, visual consistency, i18n, accessibility, offline dependencies and the server-rendered architecture.
 ```
 
 ## Architecture and localization
@@ -117,6 +130,7 @@ plugin.json                         portable plugin manifest
 skills/server-rendered-admin-ui/
   SKILL.md                          workflow and reference routing
   references/                       design and implementation contracts
+  scripts/                          optional read-only source and HTML checks
   assets/
     reference-ui/                   canonical HTML pages
     css/                            authored design tokens and chart styles
@@ -130,6 +144,6 @@ docs/images/                        README and showcase screenshots
 .github/workflows/pages.yml         GitHub Pages artifact and deployment workflow
 ```
 
-This is a **0.1.5 prerelease** and has not been published to a plugin directory. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for Bootstrap, Bootstrap Icons, Chart.js, and transitive license information. AdminFoundry-authored code and documentation are [MIT licensed](LICENSE); third-party distributions retain their own licenses.
+This is a **0.1.6 prerelease** and has not been published to a plugin directory. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for Bootstrap, Bootstrap Icons, Chart.js, and transitive license information. AdminFoundry-authored code and documentation are [MIT licensed](LICENSE); third-party distributions retain their own licenses.
 
 To preview the Pages artifact locally, run `pwsh -File site/build-pages.ps1` from a fresh checkout and serve `.work/pages/` with any static server. The script copies the canonical reference UI and its local CSS, JavaScript, icons, and vendor assets into a disposable publish directory; the source pages remain in one place. The showcase is published at [masapomu.github.io/admin-foundry](https://masapomu.github.io/admin-foundry/) using GitHub Actions.

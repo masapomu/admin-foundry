@@ -1,4 +1,38 @@
-# AdminFoundry 0.1.0 preparation checks
+# AdminFoundry validation
+
+## Maintainability checks
+
+From the repository root, run the relevant commands below. Node and Python are maintainer tools. The browser UI uses local static assets.
+
+```sh
+python -B -m unittest discover -s tests -p "test_*.py"
+python -B -X utf8 skills/server-rendered-admin-ui/scripts/review.py skills/server-rendered-admin-ui/assets site
+node tests/static-check.mjs
+node tests/charts-check.mjs
+pwsh -NoProfile -File site/build-pages.ps1 -Destination .work/preview
+node tests/pages-check.mjs .work/preview
+```
+
+Use a fresh preview directory. The Pages build runs the checker tests and prints the source report. Advisory findings do not fail a build. See [maintainability](skills/server-rendered-admin-ui/references/MAINTAINABILITY.md) for response comparisons and optional budgets.
+
+For the optional interaction test, run `node tests/interaction-check.cjs` against the reference or pass a Pages artifact directory. It uses a locally available Playwright and Chromium (Edge on Windows, or set `BROWSER_CHANNEL`). The test uses an offline browser context, a clipboard stub and demo forms. It exercises selection, confirmation, submitted values, filtering, sorting, keyboard navigation, switches, localization, copy feedback and charts at 1440 and 390 pixels. Playwright is not distributed with AdminFoundry.
+
+For a refactor that should preserve the UI, build the two revisions into separate directories. Compare trusted local builds on the same machine, using matching data, fonts and browser settings. With Playwright and a browser available, run the commands below from the repository root. Use a new output directory each time.
+
+```sh
+node tests/interaction-check.cjs .work/after
+node tests/compare-pages.cjs .work/before .work/after .work/comparison
+```
+
+The comparison checks the showcase and all demo pages at both widths with JavaScript on and off. It reports changes in the page list, PNGs, control attributes and text, and increases in horizontal overflow. Review the PNG pairs and `comparison.json` for intentional changes. No screenshots are included in the distributed skill.
+
+### Local verification on 2026-12-26
+
+The original and revised builds matched in 100 screenshot and control comparisons (24 reference pages plus the showcase, two widths and two JavaScript settings). The comparison included the local switch stylesheet and the table refresh control. The offline samples do not exercise a production backend.
+
+All 34 authored HTML, CSS and JS files under the assets and showcase directories had no lines over 200 characters after cleanup. The remaining duplication candidates covered the repeated chart fallback, the no-JS form guidance and user table actions. Preserve these standalone examples. In a host application, use server-side partials when the same edit would otherwise need to be repeated.
+
+## Historical 0.1.0 preparation checks
 
 This record covers repository reorganization before human review. No commit, push, tag, release, or plugin-directory publication was made during this sprint.
 

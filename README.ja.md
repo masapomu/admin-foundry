@@ -48,6 +48,19 @@ Showcaseから、実装の基準となるReference UIを静的Demoとして試�
 - アセットをローカルに同梱でき、CDNなしで完全にオフライン運用できます。
 - i18nは必須です。英語をフォールバックとし、共有JavaScriptへ画面表示用の英文を固定しません。
 - アクセシビリティを考慮したデスクトップ中心の画面で、狭幅やJavaScript無効時にも利用できます。
+- 次の担当者が変更箇所を追えるように設計します。文言・送信値・動作を操作ごとにまとめ、CSSとJSは役割ごとに整理します。
+- ソースの読みやすさとブラウザーに送るHTMLの容量を別々に評価します。画面、言語、データ件数をそろえて比較します。
+
+## 保守性の検査
+
+[同梱の検査スクリプト](skills/server-rendered-admin-ui/scripts/review.py)はローカルのUTF-8ファイルを読み、長い行、重複候補、過剰な入れ子、インライン属性の位置と、未圧縮・gzip推定の容量を報告します。検査にはPython 3.10以上の標準ライブラリを使います。画面の表示にPythonやビルドは不要で、別のSkillを追加する必要もありません。
+
+```sh
+python -X utf8 skills/server-rendered-admin-ui/scripts/review.py skills/server-rendered-admin-ui/assets site
+python -X utf8 skills/server-rendered-admin-ui/scripts/review.py --rendered --before old/users.html new/users.html
+```
+
+2行目は保存した変更前後のHTMLを比較する例です。Windows用の [review.ps1](skills/server-rendered-admin-ui/scripts/review.ps1) にも同じ引数を渡せます。検出箇所は文脈に沿って判断し、検査結果によるエラーは明示した容量上限を超えた場合に限ります。対象範囲、終了コード、ブラウザーでの確認方法は[検査手順](skills/server-rendered-admin-ui/references/MAINTAINABILITY.md)を参照してください。
 
 ## Reference UI
 
@@ -94,7 +107,7 @@ AdminFoundryのserver-rendered-admin-ui Skillを使い、このPHPのUsersペー
 
 ```text
 この管理UIをAdminFoundryのデザインシステムとcanonical Reference Implementationに照らしてレビューしてください。
-見た目の一貫性、i18n、アクセシビリティ、オフライン依存関係、サーバー描画の構成を確認してください。
+一覧に列を追加する手順をたどり、可読性、HTML容量、見た目の一貫性、i18n、アクセシビリティ、オフライン依存関係、サーバー描画の構成を確認してください。
 ```
 
 ## アーキテクチャと多言語対応
@@ -117,6 +130,7 @@ plugin.json                         portable Plugin manifest
 skills/server-rendered-admin-ui/
   SKILL.md                          作業手順とReferenceの案内
   references/                       デザイン・実装の規約
+  scripts/                          任意で使える読み取り専用のソース・HTML検査
   assets/
     reference-ui/                   canonical HTMLページ
     css/                            自作のデザイントークンとChartスタイル
@@ -130,6 +144,6 @@ docs/images/                        READMEとShowcaseのスクリーンショッ
 .github/workflows/pages.yml         GitHub Pagesのartifact・デプロイworkflow
 ```
 
-現在は**0.1.5のプレリリース**で、Plugin Directoryには未公開です。Bootstrap、Bootstrap Icons、Chart.jsと関連ライブラリのライセンスは [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) を参照してください。AdminFoundryの自作コードと文書は [MITライセンス](LICENSE) で、第三者配布物にはそれぞれのライセンスが適用されます。
+現在は**0.1.6のプレリリース**で、Plugin Directoryには未公開です。Bootstrap、Bootstrap Icons、Chart.jsと関連ライブラリのライセンスは [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) を参照してください。AdminFoundryの自作コードと文書は [MITライセンス](LICENSE) で、第三者配布物にはそれぞれのライセンスが適用されます。
 
 Pagesと同じartifactをローカルで確認するには、新しいcheckoutで `pwsh -File site/build-pages.ps1` を実行し、`.work/pages/` を任意の静的サーバーで配信してください。スクリプトはcanonical Reference UIとローカルのCSS、JavaScript、アイコン、vendorアセットを一時的な公開ディレクトリへコピーします。ソースは一か所のままです。ShowcaseはGitHub Actionsによって [masapomu.github.io/admin-foundry](https://masapomu.github.io/admin-foundry/) に公開されています。

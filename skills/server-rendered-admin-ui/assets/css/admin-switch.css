@@ -1,0 +1,44 @@
+/* AdminFoundry switch for Bootstrap 5. Draw the thumb locally under img-src 'self'. */
+.form-switch .form-check-input {
+  --ui-switch-thumb: var(--ui-text-secondary, #495057);
+  background-color: var(--ui-surface-subtle, #f5f7f9);
+  border-color: var(--ui-text-muted, #5d6c7c);
+  background-image: radial-gradient(circle closest-side, var(--ui-switch-thumb) 85%, transparent 100%);
+  background-size: 1em 100%;
+  background-repeat: no-repeat;
+  background-position: left center;
+}
+.form-switch .form-check-input:checked {
+  --ui-switch-thumb: white;
+  background-color: var(--ui-primary, var(--bs-primary, #0d6efd));
+  border-color: var(--ui-primary, var(--bs-primary, #0d6efd));
+  background-position: right center;
+}
+.form-switch .form-check-input:focus-visible {
+  outline: 2px solid var(--ui-focus, Highlight);
+  outline-offset: 2px;
+}
+
+/* Keep the position cue in high contrast, using the user's system palette. */
+@media (forced-colors: active) {
+  .form-switch .form-check-input {
+    forced-color-adjust: none;
+    --ui-switch-thumb: ButtonText;
+    background-color: ButtonFace;
+    border-color: ButtonText;
+  }
+  .form-switch .form-check-input:checked {
+    --ui-switch-thumb: HighlightText;
+    background-color: Highlight;
+    border-color: Highlight;
+  }
+  .form-switch .form-check-input:disabled {
+    --ui-switch-thumb: GrayText;
+    background-color: ButtonFace;
+    border-color: GrayText;
+    opacity: 1;
+  }
+  .form-switch .form-check-input:focus-visible {
+    outline-color: Highlight;
+  }
+}

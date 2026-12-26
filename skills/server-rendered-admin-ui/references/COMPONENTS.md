@@ -41,6 +41,8 @@ Bootstrapのclass/APIを維持し、`admin-ui.css` で視覚を統一する。�
 
 ## Markup contracts
 
+- `.form-check.form-switch` 内の `input.form-check-input[type=checkbox][role=switch]` と関連付けたラベルを使用する。オフは左、オンは右につまみを表示する。[admin-switch.css](../assets/css/admin-switch.css) は `admin-ui.css` から読み込む共通部品。個別テーマのCSSを持つホストも同ファイルを同梱してBootstrapの後に読み込める。画像・JavaScriptは不要で、Tab・Spaceと強制カラー表示にも対応する。
+
 - `.ui-auth-shell`: ログイン専用のブランド領域とフォーム領域。`assets/css/login.css` を `admin-ui.css` の後に読み、認証処理はhostのPOSTに委ねる。静的例は `login.html` / `login-ja.html`。
 - Reference UI の各管理画面では、サイドバーの Workspace に `Sign in` へのリンクを置き、ログイン画面の例へ直接移動できるようにする。実アプリの認証済みナビゲーションに同じリンクが必要かは host が判断する。
 - 公開デモのサイドバー下部には `.ui-sidebar-return` で GitHub Pages のShowcaseへ戻る通常リンクを置く。これはReferenceの閲覧用導線であり、hostの本番ナビゲーションには必要に応じて置き換える。

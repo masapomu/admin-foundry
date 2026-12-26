@@ -3,6 +3,10 @@
 ## 1. Design principles
 Modern / Calm / Professional / Compact / Information-dense。Graphite shell、light content、明確なaction accentとsurface contrastで階層を作る。カード、色、装飾を増やして解決しない。Desktop-firstの運用管理画面。
 
+**人が読み、直せる構造を設計する。** 画面の操作とコードのまとまりを対応させる。次の担当者が、文言・送信値・見た目・動作の変更先をたどれることを完成条件に含める。まとめるのは同じ理由で変更する箇所に限る。
+
+**配信するHTMLの大きさを管理する。** 編集元の可読性と配信量は別々に確認する。同じ言語・同じデータ件数で変更前後を測り、増加の理由と必要性を説明する。詳しくは[保守性と容量の検査](MAINTAINABILITY.md)を参照。
+
 ## 2. Architecture principles
 Server-rendered HTML first。通常のリンク、GET検索、POST更新、PRG。サーバー応答が真実。JSは補助であり、画面構成や状態の主体にしない。
 

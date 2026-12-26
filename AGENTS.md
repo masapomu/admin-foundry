@@ -9,6 +9,8 @@
 - Change the canonical static HTML in `skills/server-rendered-admin-ui/assets/reference-ui/` directly. `.work/` is disposable authoring/verification scratch space, not a source or build dependency.
 - `reference-demo.js` is a fixture adapter, not reusable production behavior. Keep simulated operations visibly identified.
 - Verify affected pages in a browser, including keyboard use, narrow widths and Japanese labels. Preserve all reference pages and no-JS readability.
+- Make the next edit easy to trace. Keep one action per block, group related CSS rules, and give each behavior a clear owner. Review source readability and delivered HTML size separately.
+- For UI changes, follow `skills/server-rendered-admin-ui/references/MAINTAINABILITY.md`. Run the bundled read-only review on affected files when Python is available. Check page weight with matching data and explain material changes. Repeated static fixture rows are expected.
 - Update related docs when design or behavior changes. Add dependencies cautiously; preserve fully offline operation.
 - Preserve the portable plugin manifest and skills-only package. Do not add backend services or publish without an explicit request.
 
